@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minnesota Moose vs Toronto Maple Leafs · Scoreboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- three.js layer (above the board, ignores clicks) -->
+  <canvas id="fx"></canvas>
+  <div id="flash"></div>
+
+  <main class="board">
+    <header class="topbar">
+      <div class="brand">HOCKEY NIGHT <span>·</span> QUADRO DE PONTOS</div>
+      <div class="period-pill" id="periodLabel">1ST PERIOD</div>
+    </header>
+
+    <section class="teams">
+      <!-- MINNESOTA MOOSE (red) -->
+      <div class="team moose" id="panel-moose">
+        <div class="team-glow"></div>
+        <div class="logo-wrap"><img id="logo-moose" src="assets/minnesota-moose.png" alt="Minnesota Moose logo" /></div>
+        <div class="team-text">
+          <div class="team-city">MINNESOTA</div>
+          <div class="team-name">MOOSE</div>
+        </div>
+        <div class="score" id="score-moose">0</div>
+        <div class="stat">SHOTS <b id="shots-moose">0</b></div>
+      </div>
+
+      <!-- CENTER: clock -->
+      <div class="center">
+        <div class="clock-box">
+          <div class="clock" id="clock">20:00</div>
+          <div class="clock-status" id="clockStatus">PAUSED</div>
+        </div>
+        <div class="period-box">
+          <div class="label">PERIOD</div>
+          <div class="period-num" id="periodNum">1</div>
+        </div>
+        <div class="vs">VS</div>
+      </div>
+
+      <!-- TORONTO MAPLE LEAFS (blue) -->
+      <div class="team leafs" id="panel-leafs">
+        <div class="team-glow"></div>
+        <div class="logo-wrap"><img id="logo-leafs" src="assets/toronto-maple-leafs.png" alt="Toronto Maple Leafs logo" /></div>
+        <div class="team-text">
+          <div class="team-city">TORONTO</div>
+          <div class="team-name">MAPLE LEAFS</div>
+        </div>
+        <div class="score" id="score-leafs">0</div>
+        <div class="stat">SHOTS <b id="shots-leafs">0</b></div>
+      </div>
+    </section>
+
+    <section class="log-row">
+      <div class="log-title">GOAL LOG</div>
+      <ul id="goalLog"><li class="empty">No goals yet</li></ul>
+    </section>
+
+    <section class="controls">
+      <div class="ctrl-group moose">
+        <button class="btn goal" data-goal="moose" title="Key: Q">GOAL MOOSE <kbd>Q</kbd></button>
+        <input id="scorer-moose" class="scorer" placeholder="Scorer (optional)" maxlength="28" />
+        <div class="shot-btns">
+          <button class="btn small" data-shot="moose" data-d="1" title="Key: A">+ SHOT <kbd>A</kbd></button>
+          <button class="btn small ghost" data-shot="moose" data-d="-1">− SHOT</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group center-ctrl">
+        <button class="btn clock-btn" id="btnClock" title="Key: Space">▶ START <kbd>Space</kbd></button>
+        <div class="row">
+          <button class="btn small" id="btnPeriod" title="Key: N">NEXT PERIOD <kbd>N</kbd></button>
+          <button class="btn small" id="btnUndo" title="Key: Z">UNDO GOAL <kbd>Z</kbd></button>
+        </div>
+        <div class="row">
+          <button class="btn small ghost" id="btnMinus">−10s</button>
+          <button class="btn small ghost" id="btnPlus">+10s</button>
+          <button class="btn small ghost" id="btnSound">🔊 SOUND</button>
+          <button class="btn small danger" id="btnReset">RESET</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group leafs">
+        <button class="btn goal" data-goal="leafs" title="Key: P">GOAL LEAFS <kbd>P</kbd></button>
+        <input id="scorer-leafs" class="scorer" placeholder="Scorer (optional)" maxlength="28" />
+        <div class="shot-btns">
+          <button class="btn small" data-shot="leafs" data-d="1" title="Key: L">+ SHOT <kbd>L</kbd></button>
+          <button class="btn small ghost" data-shot="leafs" data-d="-1">− SHOT</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Goal overlay (anime.js) -->
+  <div id="goalOverlay" aria-live="polite">
+    <div class="goal-word" id="goalWord"></div>
+    <div class="goal-team" id="goalTeam"></div>
+    <div class="goal-scorer" id="goalScorer"></div>
+  </div>
+  <div id="banner"></div>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/anime.min.js"></script>
+  <script src="js/logos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
